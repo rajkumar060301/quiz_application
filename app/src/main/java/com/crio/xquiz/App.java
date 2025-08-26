@@ -1,13 +1,13 @@
-
 package com.crio.xquiz;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class App {
-    public static void main(String[] args){
+    public static void main(String[] args) {
 
         Quiz quiz1 = new Quiz("General Knowledge Test");
+
         String text1 = "What was the original name of the Java language?";
         List<String> choices1 = new ArrayList<>();
         choices1.add("*7");
@@ -26,12 +26,14 @@ public class App {
         Question second = new Question(text2, choices2, "Canada");
         quiz1.addQuestion(second);
 
+        // Run quiz
         quiz1.attemptQuiz();
-        System.out.println("Your final score: " + quiz1.getFinalScore());
 
-        System.out.println("List of all the answers: ");
+        // Show final score
+        System.out.println("\nYour final score: " + quiz1.getFinalScore());
+
+        // Show answers
+        System.out.println("\nList of all the answers: ");
         quiz1.revealAnswerKey();
-
     }
 }
-

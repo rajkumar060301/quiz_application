@@ -32,13 +32,26 @@ public class Quiz {
             }
 
             System.out.print("Enter your choice (1-" + options.size() + "): ");
-            int choice = sc.nextInt();
 
-            if (options.get(choice - 1).equalsIgnoreCase(q.getAnswer())) {
-                System.out.println("Correct!");
-                score++;
+            // ✅ Safe handling of input
+            if (sc.hasNextInt()) {
+                int choice = sc.nextInt();
+                if (choice >= 1 && choice <= options.size()) {
+                    if (options.get(choice - 1).equalsIgnoreCase(q.getAnswer())) {
+                        System.out.println("Correct!");
+                        score++;
+                    } else {
+                        System.out.println("Wrong! Correct answer: " + q.getAnswer());
+                    }
+                } else {
+                    System.out.println("⚠️ Invalid choice! Skipping...");
+                }
             } else {
-                System.out.println("Wrong! Correct answer: " + q.getAnswer());
+                // when no valid int is entered
+                System.out.println("⚠️ No valid input detected. Skipping question...");
+                if (sc.hasNext()) {
+                    sc.next(); // just consume the bad token if present
+                }
             }
         }
     }
@@ -57,7 +70,6 @@ public class Quiz {
         return questions;
     }
 
-    // ✅ Added method for test cases
     public String getQuizName() {
         return title;
     }
