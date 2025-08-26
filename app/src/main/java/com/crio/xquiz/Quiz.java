@@ -56,4 +56,9 @@ public class Quiz {
     public List<Question> getQuestions() {
         return questions;
     }
+
+    // ✅ Added method for test cases
+    public String getQuizName() {
+        return title;
+    }
 }

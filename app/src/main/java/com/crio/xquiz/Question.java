@@ -24,4 +24,10 @@ public class Question {
     public String getAnswer() {
         return answer;
     }
+
+    // ✅ Added method for test cases
+    public boolean checkAnswer(String userAnswer) {
+        if (userAnswer == null) return false;
+        return answer.equalsIgnoreCase(userAnswer.trim());
+    }
 }
