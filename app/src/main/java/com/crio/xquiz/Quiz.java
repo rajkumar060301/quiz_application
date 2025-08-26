@@ -1,61 +1,59 @@
 package com.crio.xquiz;
- 
-import java.util.*;
 
-public class Quiz{
-    private String quizName;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Quiz {
+    private String title;
     private List<Question> questions;
-    private int finalScore;
+    private int score;
 
-    // TODO: Implement Quiz class constructor : public Quiz(String quizName);
-        // Validate: If quizName is null or empty, 
-                // print “Quiz Name cannot be null or empty!”
-                // Note: The statement to be printed should be exactly same.
-        // else
-                // initialise the quizName with the string taken as input in this constructor
-                // initialise the questions to a new and empty arraylist
-                // initialise the finalScore to Zero
-        
+    public Quiz(String title) {
+        this.title = title;
+        this.questions = new ArrayList<>();
+        this.score = 0;
+    }
 
-    //TODO: Create the getter method : public String getQuizName(), which returns the quizname
+    public void addQuestion(Question q) {
+        questions.add(q);
+    }
 
-    //TODO: Create the getter method :public List<Question> getQuestions(), which returns the questions list
-
-    //TODO: Create the getter method : public int getFinalScore(), which returns the final score
-
-    //TODO: Create addQuestion() method:  public void addQuestion(Question question)
-        // Validate: If question is Null, print “Question cannot be null!”.
-         // If question is not null then add the question to list of questions
-
-
-
-    public void attemptQuiz(){
+    public void attemptQuiz() {
         Scanner sc = new Scanner(System.in);
-        for(int i=0;i<questions.size();++i){ //Iterates over the list of Questions
-            questions.get(i).display(); //Displays the question along with the list of choices
-            int opt = sc.nextInt(); //Takes in the user input and stores it in integer variable `opt`
-            if(opt<1 || opt>questions.get(i).getChoices().size()){ 
-                //checks if the choice provided by user does not lie in the range of the list of choices
-                System.out.println("Please choose a number between 1 and " + questions.get(i).getChoices().size());
-                // asks the user to choose a number between given range
-                i--; // the value of i is decremented so that the previous question comes again in the loop and is printed
-            } else if (questions.get(i).checkAnswer(questions.get(i).getChoices().get(opt-1))){
-                //else if option lies within the range, then it is checked whether the provided answer is correct
-                // if provided answer is correct then the finalScore value is incremented by 1
-                finalScore++;
+        System.out.println("Welcome to: " + title);
+
+        for (Question q : questions) {
+            System.out.println("\n" + q.getQuestionText());
+            List<String> options = q.getChoices();
+
+            for (int i = 0; i < options.size(); i++) {
+                System.out.println((i + 1) + ". " + options.get(i));
+            }
+
+            System.out.print("Enter your choice (1-" + options.size() + "): ");
+            int choice = sc.nextInt();
+
+            if (options.get(choice - 1).equalsIgnoreCase(q.getAnswer())) {
+                System.out.println("Correct!");
+                score++;
+            } else {
+                System.out.println("Wrong! Correct answer: " + q.getAnswer());
             }
         }
-        sc.close(); //after all the questions are attempted Scanner class instance is closed.
     }
-    
-    public void revealAnswerKey(){
-        // TODO: add loop for printing all the questions along with answers in the questions list.
-        {
-            System.out.println("Question no. " + (i+1) + " : " + questions.get(i).getQuestionText() +
-                    "\nAnswer no. " + (i+1) + " : " + questions.get(i).getAnswer());
+
+    public int getFinalScore() {
+        return score;
+    }
+
+    public void revealAnswerKey() {
+        for (Question q : questions) {
+            System.out.println(q.getQuestionText() + " -> " + q.getAnswer());
         }
     }
- 
 
+    public List<Question> getQuestions() {
+        return questions;
+    }
 }
-
