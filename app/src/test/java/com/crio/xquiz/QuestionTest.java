@@ -31,4 +31,15 @@ public class QuestionTest {
     public void testGetAnswer() {
         assertEquals("Oak", question.getAnswer());
     }
+
+    // ✅ New test: ensure constructor throws exception when answer not in choices
+    @Test
+    public void testConstructorThrowsExceptionIfAnswerNotInChoices() {
+        List<String> options = Arrays.asList("Duke", "Gosling");
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            new Question("What was Java originally called?", options, "Oak");
+        });
+
+        assertEquals("Answer must be one of the choices!", exception.getMessage());
+    }
 }
