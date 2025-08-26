@@ -8,6 +8,7 @@ public class Quiz {
     private String title;
     private List<Question> questions;
     private int score;
+    
 
     public Quiz(String title) {
         this.title = title;
