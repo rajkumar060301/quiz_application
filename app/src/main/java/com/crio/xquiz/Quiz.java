@@ -8,15 +8,20 @@ public class Quiz {
     private String title;
     private List<Question> questions;
     private int score;
-    
 
     public Quiz(String title) {
+        if (title == null || title.trim().isEmpty()) {
+            throw new IllegalArgumentException("Quiz title cannot be null or empty!");
+        }
         this.title = title;
         this.questions = new ArrayList<>();
         this.score = 0;
     }
 
     public void addQuestion(Question q) {
+        if (q == null) {
+            throw new IllegalArgumentException("Question cannot be null!");
+        }
         questions.add(q);
     }
 
@@ -34,7 +39,6 @@ public class Quiz {
 
             System.out.print("Enter your choice (1-" + options.size() + "): ");
 
-            // ✅ Safe handling of input
             if (sc.hasNextInt()) {
                 int choice = sc.nextInt();
                 if (choice >= 1 && choice <= options.size()) {
@@ -48,10 +52,9 @@ public class Quiz {
                     System.out.println("⚠️ Invalid choice! Skipping...");
                 }
             } else {
-                // when no valid int is entered
                 System.out.println("⚠️ No valid input detected. Skipping question...");
                 if (sc.hasNext()) {
-                    sc.next(); // just consume the bad token if present
+                    sc.next(); // consume bad token
                 }
             }
         }
@@ -68,7 +71,7 @@ public class Quiz {
     }
 
     public List<Question> getQuestions() {
-        return questions;
+        return new ArrayList<>(questions); // defensive copy
     }
 
     public String getQuizName() {

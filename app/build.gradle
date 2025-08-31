@@ -36,10 +36,11 @@ application {
 tasks.named('test') {
     // Use JUnit Platform for unit tests.
 	reports {
-		junitXml.enabled = true
+		junitXml.required.set(true)
 		def destinationDirectory = System.getProperty("user.home") + "/.gradle/daemon/${buildId}/test-results"
-		junitXml.destination = file(destinationDirectory)
-		html.enabled = true
+		junitXml.outputLocation.set(file(destinationDirectory))
+
+		html.required.set(true)
 	}
     useJUnitPlatform()
 	testLogging.events ("STANDARD_ERROR")
