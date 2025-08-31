@@ -20,9 +20,9 @@ public class Question {
         this.choices = new ArrayList<>(choices); // defensive copy
         this.answer = answer;
 
-        // ✅ ensure answer is always part of choices
-        if (answer != null && !this.choices.contains(answer)) {
-            this.choices.add(answer);
+        // ✅ Print message if answer is not in the choices
+        if (!this.choices.contains(answer)) {
+            System.out.println("Answer is not present among the choices!");
         }
     }
 
@@ -31,7 +31,7 @@ public class Question {
     }
 
     public List<String> getChoices() {
-        return new ArrayList<>(choices); // return copy to avoid external mutation
+        return new ArrayList<>(choices); // return copy
     }
 
     public String getAnswer() {

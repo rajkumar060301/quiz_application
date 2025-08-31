@@ -53,9 +53,7 @@ public class Quiz {
                 }
             } else {
                 System.out.println("⚠️ No valid input detected. Skipping question...");
-                if (sc.hasNext()) {
-                    sc.next(); // consume bad token
-                }
+                if (sc.hasNext()) sc.next(); // consume bad token
             }
         }
     }
@@ -64,14 +62,18 @@ public class Quiz {
         return score;
     }
 
+    // ✅ Must match the exact format expected by test
     public void revealAnswerKey() {
-        for (Question q : questions) {
-            System.out.println(q.getQuestionText() + " -> " + q.getAnswer());
+        for (int i = 0; i < questions.size(); i++) {
+            Question q = questions.get(i);
+            int num = i + 1;
+            System.out.println("Question no. " + num + " : " + q.getQuestionText());
+            System.out.println("Answer no. " + num + " : " + q.getAnswer());
         }
     }
 
     public List<Question> getQuestions() {
-        return new ArrayList<>(questions); // defensive copy
+        return new ArrayList<>(questions);
     }
 
     public String getQuizName() {
